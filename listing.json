@@ -1,0 +1,39 @@
+{
+  "name": "@liuhange/dsh-permit",
+  "displayName": {
+    "en": "Permission Lens",
+    "zh": "权限透视"
+  },
+  "tagline": {
+    "en": "See what a plugin can touch before you install it: files it reads or writes, keys it reads, hosts it calls, whether it spawns processes.",
+    "zh": "装之前，先看它能碰你什么"
+  },
+  "description": {
+    "en": "See what a plugin can touch before you install it: files it reads or writes, keys it reads, hosts it calls, whether it spawns processes. Static capability card with file and line evidence, plus a local runtime audit and a block list.",
+    "zh": "安装之前看清一个插件能碰什么：读写哪些文件、读哪些密钥、请求哪些域名、会不会起子进程。静态能力卡带文件名和行号，另有本地运行时审计和一份黑名单。"
+  },
+  "tags": [
+    "dsh",
+    "security",
+    "permissions",
+    "audit",
+    "privacy"
+  ],
+  "tools": [
+    "permit_card",
+    "permit_audit",
+    "permit_block"
+  ],
+  "commands": [
+    "permit",
+    "permit-block"
+  ],
+  "install": "dsh plugin --profile web add @liuhange/dsh-permit",
+  "compat": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0",
+    "node": ">=20",
+    "l5": true
+  },
+  "license": "MIT",
+  "price": 0
+}

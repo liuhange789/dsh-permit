@@ -1,0 +1,61 @@
+{
+  "name": "@liuhange/dsh-permit",
+  "version": "0.1.0",
+  "description": "See what a plugin can touch before you install it: files it reads or writes, keys it reads, hosts it calls, whether it spawns processes. Static capability card with file and line evidence, plus a local runtime audit and a block list.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "security",
+    "permissions",
+    "audit",
+    "privacy",
+    "capability",
+    "sandbox",
+    "supply-chain",
+    "权限",
+    "安全审计"
+  ],
+  "author": "liuhange",
+  "license": "MIT",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "listing.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test test/*.test.js"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0",
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liuhange789/dsh-permit.git"
+  },
+  "homepage": "https://github.com/liuhange789/dsh-permit#readme",
+  "bugs": {
+    "url": "https://github.com/liuhange789/dsh-permit/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
