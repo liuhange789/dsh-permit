@@ -1,6 +1,6 @@
 {
   "name": "@liuhange/dsh-permit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "See what a plugin can touch before you install it: files it reads or writes, keys it reads, hosts it calls, whether it spawns processes. Static capability card with file and line evidence, plus a local runtime audit and a block list.",
   "keywords": [
     "dsh",
