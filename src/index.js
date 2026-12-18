@@ -1,6 +1,7 @@
 import path from 'node:path'
 import { createI18n } from './kit/i18n.js'
-import { pluginDataDir } from './kit/paths.js'
+import { pluginDataDir, dshHome, profileDir } from './kit/paths.js'
+import { assertReadAuthorized } from './kit/authorization.js'
 import { statSafe } from './kit/fsx.js'
 import { installedPlugins, readPluginManifest } from './kit/profile.js'
 import { createLogger, registerCommand, registerTool } from './kit/host.js'
@@ -27,11 +28,15 @@ export function apply(ctx, config = {}) {
   const blocklist = new BlockList(dataDir)
   const disposers = []
 
-  const resolveCard = async (nameOrDir, profileName) => {
+  const resolveCard = async (nameOrDir, profileName, ...sources) => {
     const target = String(nameOrDir ?? '').trim()
     if (!target) throw new Error(t('empty'))
     const asPath = await statSafe(target)
     if (asPath?.isDirectory()) {
+      await assertReadAuthorized(target, sources, {
+        extraRoots: [dshHome(process.env)],
+        deniedMessage: t('unauthorized'),
+      })
       const manifest = await readPluginManifest(target)
       const scan = await scanPackage(target)
       if (!scan.files) throw new Error(t('noCode', { name: manifest?.name ?? target }))
@@ -57,6 +62,10 @@ export function apply(ctx, config = {}) {
   }
 
   const audit = async (profileName, options = {}) => {
+    await assertReadAuthorized(profileDir(profileName), [ctx], {
+      extraRoots: [dshHome(process.env)],
+      deniedMessage: t('unauthorized'),
+    })
     const blocked = (await blocklist.list()).map((entry) => entry.name)
     const result = await auditProfile(profileName, process.env, {
       blocked,
@@ -88,9 +97,9 @@ export function apply(ctx, config = {}) {
       name: 'permit',
       description: 'Capability card for one plugin: files it reads or writes, keys it reads, hosts it calls, whether it spawns processes.',
       input: '<package|dir>',
-      handler: async (raw) => {
+      handler: async (raw, invocation) => {
         if (!raw) return t('usage')
-        return renderCard(await resolveCard(raw, settings.profile), t)
+        return renderCard(await resolveCard(raw, settings.profile, ctx, invocation), t)
       },
     }),
   )
@@ -139,8 +148,8 @@ export function apply(ctx, config = {}) {
         },
         required: ['target'],
       },
-      async execute(args) {
-        const card = await resolveCard(args.target, args.profile ?? settings.profile)
+      async execute(args, exec) {
+        const card = await resolveCard(args.target, args.profile ?? settings.profile, ctx, exec)
         return renderCard(card, t)
       },
     }),
